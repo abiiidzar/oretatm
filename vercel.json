@@ -1,0 +1,32 @@
+{
+
+    "functions": {
+        "api": {
+            "api/index.php": "vercel-php@0.3.0"
+        }
+    },
+    "routes": [
+        {
+            "src": "/api/(.*)",
+            "dest": "api/index.php"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "public/index.php"
+        }
+    ],
+    "env": {
+        "APP_ENV": "production",
+        "APP_DEBUG": "true",
+        "APP_CONFIG_CACHE":"/tmp/config.php",
+        "APP_CONFIG_EVENTS_CACHE":"/tmp/events.php",
+        "APP_PACKAGE_CACHE":"/tmp/packages.php",
+        "APP_ROUTE_CACHE":"/tmp/routes.php",
+        "APP_SERVICES_CACHE":"/tmp/services.php",
+        "VIEW_COMPILED_PATH": "/tmp",
+
+        "CACHE_DRIVER": "array",
+        "LOG_CHANNEL": "stderr",
+        "SESSION_DRIVER": "cookie"
+    }
+}
