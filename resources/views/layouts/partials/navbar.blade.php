@@ -53,9 +53,9 @@
                 </button>
 
                 <!-- Register Button -->
-                <a href="{{ route('member.register') }}"
+                <a href="{{ route('login') }}"
                    class="hidden md:inline-block bg-primary text-black px-4 py-2 rounded-lg font-semibold hover:bg-primary/90 transition transform hover:-translate-y-0.5">
-                    Daftar Anggota
+                    Login Admin
                 </a>
 
                 <!-- Mobile Menu Button -->
