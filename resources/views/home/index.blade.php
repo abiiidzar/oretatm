@@ -49,7 +49,7 @@
                 <!-- Stats -->
                 <div class="mt-12 grid grid-cols-3 gap-8">
                     <div>
-                        <div class="text-3xl font-bold text-gray-900 dark:text-white counter" data-target="{{ $totalAnggota }}">0</div>
+                        <div class="text-3xl font-bold text-gray-900 dark:text-white counter" data-target="{{ $totalstrukturOrganisasi }}">{{ $totalstrukturOrganisasi }}</div>
                         <div class="text-sm text-gray-600 dark:text-gray-400">Anggota Aktif</div>
                     </div>
                     <div>
@@ -79,7 +79,7 @@
                             <i class="fas fa-users text-primary"></i>
                         </div>
                         <div>
-                            <p class="text-sm font-semibold text-gray-900 dark:text-white">50+ Anggota</p>
+                            <p class="text-sm font-semibold text-gray-900 dark:text-white">{{$totalstrukturOrganisasi}}+ Anggota</p>
                             <p class="text-xs text-gray-500 dark:text-gray-400">Aktif berkegiatan</p>
                         </div>
                     </div>
@@ -257,7 +257,7 @@
     <div class="container-custom relative z-10">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div class="text-center" data-aos="fade-up" data-aos-delay="100">
-                <div class="text-4xl md:text-5xl font-bold text-black mb-2 counter" data-target="{{ $totalAnggota }}">0</div>
+                <div class="text-4xl md:text-5xl font-bold text-black mb-2 counter" data-target="{{ $totalstrukturOrganisasi }}">{{ $totalstrukturOrganisasi }}</div>
                 <div class="text-black/70 font-semibold">Anggota Aktif</div>
                 <p class="text-black/60 text-sm mt-2">Pemuda-pemudi berdedikasi</p>
             </div>

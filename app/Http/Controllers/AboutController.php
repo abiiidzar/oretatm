@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\StrukturOrganisasi;
 use Illuminate\Http\Request;
+use App\Models\Anggota;
+use App\Models\StrukturOrganisasi as Struktur;
 
 class AboutController extends Controller
 {
@@ -22,7 +24,8 @@ class AboutController extends Controller
         $struktur = StrukturOrganisasi::where('is_active', true)
             ->orderBy('urutan')
             ->get();
+        $totalstrukturOrganisasi = StrukturOrganisasi::where('is_active', true)->count();
 
-        return view('about.index', compact('sejarah', 'tujuan', 'struktur'));
+        return view('about.index', compact('sejarah', 'tujuan', 'struktur', 'totalstrukturOrganisasi'));
     }
 }

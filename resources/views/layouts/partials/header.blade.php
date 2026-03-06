@@ -64,9 +64,12 @@
             <div class="relative" x-data="{ open: false }">
                 <button @click="open = !open" class="flex items-center space-x-3">
                     <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-                        <i class="fas fa-user text-lg"></i>
+                        @if(auth()->user()->photo)
+                                <p><img src="{{ auth()->user()->photo_url }}" alt="{{ auth()->user()->name }}" class="w-10 h-10 rounded-full object-cover"></p>
+                        @endif
                     </div>
                     <div class="hidden md:block text-left">
+
                         <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ Auth::user()->name }}</p>
                         <p class="text-xs text-gray-500 dark:text-gray-400">{{ Auth::user()->roles->first()->name ?? 'User' }}</p>
                     </div>

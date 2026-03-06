@@ -65,7 +65,7 @@
                         ];
                     @endphp
                     <span class="absolute top-3 right-3 {{ $statusColors[$program->status] }} text-white text-xs px-2 py-1 rounded-full">
-                        {{ ucfirst($program->status) }}
+                        {{ ucfirst($program->status_label) }}
                     </span>
                 </div>
 

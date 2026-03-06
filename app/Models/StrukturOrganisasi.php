@@ -21,4 +21,12 @@ class StrukturOrganisasi extends Model
     protected $casts = [
         'is_active' => 'boolean'
     ];
+    public function TotalsStrukturOrganisasi()
+    {
+        return $this->hasMany(StrukturOrganisasi::class);
+    }
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', 1);
+    }
 }

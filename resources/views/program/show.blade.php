@@ -44,7 +44,7 @@
                         ];
                     @endphp
                     <span class="{{ $statusColors[$program->status] }} px-3 py-1 rounded-full text-xs">
-                        {{ ucfirst($program->status) }}
+                        {{ ucfirst($program->status_label) }}
                     </span>
                 </div>
             </div>
@@ -132,8 +132,9 @@
                                     <p class="text-xs text-gray-500 dark:text-gray-400">Status</p>
                                     <p class="font-medium">
                                         <span class="{{ $statusColors[$program->status] }} text-white px-3 py-1 rounded-full text-xs">
-                                            {{ ucfirst($program->status) }}
+                                            {{ ucfirst($program->status_label) }}
                                         </span>
+
                                     </p>
                                 </div>
                             </div>

@@ -26,4 +26,13 @@ class ProgramKerja extends Model
         'tanggal_selesai' => 'date',
         'is_active' => 'boolean'
     ];
+    public function getStatusLabelAttribute()
+{
+    return match($this->status) {
+        'akan_datang' => 'Akan Datang',
+        'berlangsung' => 'Berlangsung',
+        'selesai' => 'Selesai',
+        default => ucfirst(str_replace('_', ' ', $this->status)),
+    };
+}
 }

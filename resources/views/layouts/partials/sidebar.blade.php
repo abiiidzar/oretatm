@@ -3,10 +3,10 @@
 
     <!-- Logo -->
     <div class="h-16 flex items-center justify-center border-b border-gray-200 dark:border-gray-800">
-        <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-2">
+        <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-2 ">
             @if(setting('site_logo'))
-                <img src="{{ asset('storage/' . setting('site_logo')) }}"alt="{{ setting('site_name') }}" class="h-8 w-auto">
-            
+                <img src="{{ asset('storage/' . setting('site_logo')) }}"alt="{{ setting('site_name') }}" class="h-8 w-auto rounded-full object-cover">
+
                 <span x-show="sidebarOpen" class="text-xl font-bold text-gray-900 dark:text-white">
                     {{ setting('site_name', 'ORETA') }}<span class="text-primary">.</span>
                 </span>
@@ -125,7 +125,10 @@
     <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 dark:border-gray-800">
         <div x-show="sidebarOpen" class="flex items-center space-x-3">
             <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-                <i class="fas fa-user"></i>
+
+                @if(auth()->user()->photo)
+                    <img src="{{ auth()->user()->photo_url }}" alt="{{ auth()->user()->name }}" class="w-full h-full rounded-full object-cover">
+                @endif
             </div>
             <div class="flex-1 min-w-0">
                 <p class="text-sm font-semibold text-gray-900 dark:text-white truncate">{{ Auth::user()->name }}</p>

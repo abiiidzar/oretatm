@@ -9,6 +9,7 @@ use App\Models\Anggota;
 use App\Models\Keuangan;
 use App\Models\Galeri;
 use Illuminate\Http\Request;
+use App\Models\StrukturOrganisasi;
 
 class HomeController extends Controller
 {
@@ -35,7 +36,7 @@ class HomeController extends Controller
             ->get();
 
         // Statistik
-        $totalAnggota = Anggota::where('status', 'disetujui')->count();
+        $totalstrukturOrganisasi = StrukturOrganisasi::where('is_active', true)->count();        // $totalAnggota = Anggota::where('status', 'disetujui')->count();
         $totalKegiatan = ProgramKerja::where('status', 'selesai')->count();
         $programAktif = ProgramKerja::where('status', 'berlangsung')->count();
         $tahunBerdiri = 2020; // Sesuaikan dengan tahun berdiri organisasi
@@ -51,10 +52,10 @@ class HomeController extends Controller
             ->get();
 
         return view('home.index', compact(
+            'totalstrukturOrganisasi',
             'artikels',
             'programs',
             'events',
-            'totalAnggota',
             'totalKegiatan',
             'programAktif',
             'tahunBerdiri',

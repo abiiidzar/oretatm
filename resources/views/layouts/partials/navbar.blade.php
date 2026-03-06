@@ -34,9 +34,9 @@
                 <x-nav-link href="{{ route('gallery.index') }}" :active="request()->routeIs('gallery.*')">
                     Galeri
                 </x-nav-link>
-                <x-nav-link href="{{ route('events.index') }}" :active="request()->routeIs('events.*')">
+                {{-- <x-nav-link href="{{ route('events.index') }}" :active="request()->routeIs('events.*')">
                     Event
-                </x-nav-link>
+                </x-nav-link> --}}
                 <x-nav-link href="{{ route('finance.index') }}" :active="request()->routeIs('finance.*')">
                     Keuangan
                 </x-nav-link>
@@ -95,9 +95,9 @@
             <x-nav-link href="{{ route('gallery.index') }}" :active="request()->routeIs('gallery.*')" mobile>
                 Galeri
             </x-nav-link>
-            <x-nav-link href="{{ route('events.index') }}" :active="request()->routeIs('events.*')" mobile>
+            {{-- <x-nav-link href="{{ route('events.index') }}" :active="request()->routeIs('events.*')" mobile>
                 Event
-            </x-nav-link>
+            </x-nav-link> --}}
             <x-nav-link href="{{ route('finance.index') }}" :active="request()->routeIs('finance.*')" mobile>
                 Keuangan
             </x-nav-link>

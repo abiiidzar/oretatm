@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
+use App\Models\StrukturOrganisasi;
 
 class Anggota extends Model
 {
@@ -60,4 +62,5 @@ class Anggota extends Model
             default => '<span class="px-2 py-1 bg-gray-100 text-gray-800 rounded-full text-xs">Unknown</span>'
         };
     }
+    
 }

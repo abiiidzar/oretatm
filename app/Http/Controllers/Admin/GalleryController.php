@@ -30,7 +30,8 @@ class GalleryController extends Controller
         $validator = Validator::make($request->all(), [
             'judul' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
-            'gambar' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            'gambar' => 'required|array',
+            'gambar.*' => 'image|mimes:jpeg,png,jpg|max:2048',
             'kategori' => 'required|string',
             'is_active' => 'nullable|boolean'
         ]);
@@ -50,13 +51,16 @@ class GalleryController extends Controller
 
         // Handle gambar upload
         if ($request->hasFile('gambar')) {
-            $gambar = $request->file('gambar');
+        foreach ($request->file('gambar') as $gambar) {
+
             $filename = time() . '_' . $gambar->getClientOriginalName();
             $gambar->move(public_path('uploads/galeri'), $filename);
-            $data['gambar'] = 'uploads/galeri/' . $filename;
-        }
 
-        Galeri::create($data);
+            $data['gambar'] = 'uploads/galeri/' . $filename;
+
+            Galeri::create($data);
+        }
+    }
 
         return redirect()->route('admin.galeri.index')
             ->with('success', 'Galeri berhasil ditambahkan.');

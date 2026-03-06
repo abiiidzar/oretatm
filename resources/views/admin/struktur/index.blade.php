@@ -16,6 +16,13 @@
             Tambah Data
         </a>
     </div>
+    {{-- <div class="p-6 border-b border-gray-100 dark:border-gray-800">
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+            Bagan Struktur Organisasi
+        </h3>
+
+        <div id="strukturChart" class="w-full overflow-x-auto"></div>
+    </div> --}}
 
     <div class="p-6">
         @if(session('success'))
@@ -102,4 +109,31 @@
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    var chart = new OrgChart(document.getElementById("strukturChart"), {
+        template: "olivia",
+        enableSearch: false,
+        nodeBinding: {
+            field_0: "name",
+            field_1: "title",
+            img_0: "img"
+        },
+        nodes: [
+            @foreach($strukturs as $s)
+            {
+                id: {{ $s->id }},
+                pid: {{ $s->parent_id ?? 'null' }},
+                name: "{{ $s->nama }}",
+                title: "{{ $s->jabatan }}",
+                img: "{{ $s->foto ? asset($s->foto) : '' }}"
+            },
+            @endforeach
+        ]
+    });
+
+});
+</script>
 @endsection

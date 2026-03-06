@@ -76,7 +76,7 @@
                                 ];
                             @endphp
                             <span class="px-2 py-1 text-xs rounded-full {{ $statusColors[$program->status] }}">
-                                {{ ucfirst($program->status) }}
+                                {{ ucfirst($program->status_label) }}
                             </span>
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
