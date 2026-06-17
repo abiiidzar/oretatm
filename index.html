@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORETA - Organisasi Remaja Tanah Nyaring</title>
+    <meta name="description" content="Website resmi ORETA - Organisasi Remaja Tanah Nyaring. Mewujudkan pemuda yang beriman, kreatif, dan peduli sosial.">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/oreta.png" class="w-10 h-10 rounded-full">
+</head>
+<body class="bg-white dark:bg-[#0F0F0F] text-gray-900 dark:text-white transition-colors duration-300">
+
+    <!-- ========================================= -->
+    <!-- NAVBAR -->
+    <!-- ========================================= -->
+    <div id="navbar"></div>
+    
+
+    <!-- ========================================= -->
+    <!-- HERO SECTION -->
+    <!-- ========================================= -->
+    <section class="relative bg-gradient-to-br from-white to-gray-50 dark:from-[#0F0F0F] dark:to-[#1C1C1C] overflow-hidden min-h-screen flex items-center transition-colors duration-300">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-primary rounded-full mix-blend-multiply filter blur-3xl"></div>
+            <div class="absolute bottom-20 right-10 w-72 h-72 bg-red-500 rounded-full mix-blend-multiply filter blur-3xl"></div>
+        </div>
+        
+        <div class="container-custom relative z-10 py-20 md:py-28">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div data-aos="fade-up">
+                    <div class="inline-block px-4 py-2 bg-primary/10 rounded-full text-primary font-semibold text-sm mb-6">
+                        #PemudaBerkarya
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight">
+                        ORETA
+                        <span class="text-primary block">Organisasi Remaja</span>
+                        Tanah Nyaring
+                    </h1>
+                    <p class="mt-6 text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-xl">
+                        Mewujudkan pemuda yang beriman, kreatif, dan peduli sosial melalui berbagai program pengembangan diri dan kegiatan kemasyarakatan.
+                    </p>
+                    
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <a href="program.html" class="btn-primary group">
+                            Lihat Program
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="about.html" class="btn-secondary">
+                            Tentang Kami
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="mt-12 grid grid-cols-3 gap-6">
+                        <div>
+                            <div class="text-2xl font-bold text-gray-900 dark:text-white counter" data-target="75">0</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Anggota Aktif</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-gray-900 dark:text-white counter" data-target="48">0</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Kegiatan</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-gray-900 dark:text-white counter" data-target="4">0</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Program Aktif</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Content -->
+                <div class="relative" data-aos="fade-left" data-aos-delay="200">
+                    <img src="images/oretateam.png" 
+                         alt="ORETA" 
+                         class="w-full max-w-3xl ml-10 rounded-3xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Divider -->
+        <!-- <div class="absolute bottom-0 left-0 w-full">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" class="fill-current text-white dark:text-[#0F0F0F]">
+                <path fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,170.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div> -->
+    </section>
+
+    <!-- ========================================= -->
+    <!-- TENTANG SINGKAT -->
+    <!-- ========================================= -->
+    <section class="py-20 bg-white dark:bg-[#0F0F0F] transition-colors duration-300">
+        <div class="container-custom">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <h2 class="section-title">Tentang ORETA</h2>
+                <p class="section-subtitle">Mengenal lebih dekat Organisasi Remaja Tanah Nyaring</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Siapa Kami?</h3>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                        ORETA adalah wadah pengembangan pemuda-pemudi Jorong Tanah Nyaring yang berfokus pada pembinaan keimanan, pengembangan bakat, kepedulian sosial, pelestarian budaya, dan partisipasi pembangunan.
+                    </p>
+                    
+                    <div class="mt-6 bg-gray-50 dark:bg-[#1C1C1C] p-6 rounded-xl border-l-4 border-primary">
+                        <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-2 flex items-center">
+                            <i class="fas fa-bullseye text-primary mr-3"></i>
+                            Visi
+                        </h4>
+                        <p class="text-gray-600 dark:text-gray-400 italic leading-relaxed">
+                            "Mewujudkan pemuda-pemudi Tanah Nyaring yang beriman, berakhlak mulia, kreatif, peduli sosial, dan aktif dalam pembangunan jorong"
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+                    <div class="card p-6 text-center group">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-primary transition-colors">
+                            <i class="fas fa-mosque text-primary group-hover:text-black text-xl"></i>
+                        </div>
+                        <h5 class="font-semibold text-gray-900 dark:text-white">Pembinaan Keimanan</h5>
+                    </div>
+                    <div class="card p-6 text-center group">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-primary transition-colors">
+                            <i class="fas fa-paint-brush text-primary group-hover:text-black text-xl"></i>
+                        </div>
+                        <h5 class="font-semibold text-gray-900 dark:text-white">Pengembangan Bakat</h5>
+                    </div>
+                    <div class="card p-6 text-center group">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-primary transition-colors">
+                            <i class="fas fa-hand-holding-heart text-primary group-hover:text-black text-xl"></i>
+                        </div>
+                        <h5 class="font-semibold text-gray-900 dark:text-white">Kepedulian Sosial</h5>
+                    </div>
+                    <div class="card p-6 text-center group">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-primary transition-colors">
+                            <i class="fas fa-drum text-primary group-hover:text-black text-xl"></i>
+                        </div>
+                        <h5 class="font-semibold text-gray-900 dark:text-white">Pelestarian Budaya</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- STATISTIK (Counter) -->
+    <!-- ========================================= -->
+    <section class="py-20 bg-primary relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-64 h-64 bg-black rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-64 h-64 bg-black rounded-full translate-x-1/2 translate-y-1/2"></div>
+        </div>
+        
+        <div class="container-custom relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl md:text-5xl font-bold text-black mb-2 counter" data-target="75">0</div>
+                    <div class="text-black/70 font-medium">Anggota Aktif</div>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl md:text-5xl font-bold text-black mb-2 counter" data-target="48">0</div>
+                    <div class="text-black/70 font-medium">Kegiatan Terselenggara</div>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl md:text-5xl font-bold text-black mb-2 counter" data-target="4">0</div>
+                    <div class="text-black/70 font-medium">Program Aktif</div>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-4xl md:text-5xl font-bold text-black mb-2 counter" data-target="2020">0</div>
+                    <div class="text-black/70 font-medium">Tahun Berdiri</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- PROGRAM UNGGULAN -->
+    <!-- ========================================= -->
+    <section class="py-20 bg-white dark:bg-[#0F0F0F] transition-colors duration-300">
+        <div class="container-custom">
+            <div class="text-center max-w-3xl mx-auto mb-16 " data-aos="fade-up">
+                <h2 class="section-title">Program Unggulan</h2>
+                <p class="section-subtitle">Berbagai program rutin untuk pengembangan pemuda dan kemasyarakatan</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 " >
+                <!-- Program 1 -->
+                 
+                <div class="card group overflow-hidden btn-secondary" data-aos="fade-up" data-aos-delay="100">
+                    <a href="program-detail.html?slug=kajian-rutin">
+                    <div class="relative h-48 overflow-hidden bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                        <i class="fas fa-mosque text-5xl text-gray-900 dark:text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Kajian Rutin</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm line-clamp-3">Kajian Islami setiap pekan untuk meningkatkan keimanan.</p>
+                        <a href="program-detail.html?slug=kajian-rutin" class="inline-block mt-4 text-primary hover:text-primary/80 font-semibold text-sm transition">
+                            Selengkapnya <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                    </a>
+                </div>
+                
+                <!-- Program 2 -->
+                <div class="card group overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative h-48 overflow-hidden bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                        <i class="fas fa-microphone-alt text-5xl text-gray-900 dark:text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Tabligh Akbar</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm line-clamp-3">Acara tabligh dengan penceramah ternama.</p>
+                        <a href="program-detail.html?slug=tabligh-akbar" class="inline-block mt-4 text-primary hover:text-primary/80 font-semibold text-sm transition">
+                            Selengkapnya <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Program 3 -->
+                <div class="card group overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative h-48 overflow-hidden bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                        <i class="fas fa-book-quran text-5xl text-gray-900 dark:text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Khatam Al-Qur'an</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm line-clamp-3">Program khatam Al-Qur'an bersama setiap bulan.</p>
+                        <a href="program-detail.html?slug=khatam-al-quran" class="inline-block mt-4 text-primary hover:text-primary/80 font-semibold text-sm transition">
+                            Selengkapnya <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Program 4 -->
+                <div class="card group overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative h-48 overflow-hidden bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                        <i class="fas fa-hand-holding-heart text-5xl text-gray-900 dark:text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Kegiatan Kebersamaan</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm line-clamp-3">Gotong royong dan kegiatan sosial kemasyarakatan.</p>
+                        <a href="program-detail.html?slug=kegiatan-kebersamaan" class="inline-block mt-4 text-primary hover:text-primary/80 font-semibold text-sm transition">
+                            Selengkapnya <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up">
+                <a href="program.html" class="btn-secondary inline-flex items-center">
+                    Lihat Semua Program <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- CTA SECTION -->
+    <!-- ========================================= -->
+    <section class="py-20 bg-gradient-to-r from-primary to-accent relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-64 h-64 bg-black rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-64 h-64 bg-black rounded-full translate-x-1/2 translate-y-1/2"></div>
+        </div>
+        
+        <div class="container-custom relative z-10 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-black mb-4" data-aos="fade-up">
+                Bergabung Bersama ORETA
+            </h2>
+            <p class="text-xl text-black/80 mb-8 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                Jadilah bagian dari perubahan untuk Tanah Nyaring yang lebih baik. Kembangkan potensimu bersama kami!
+            </p>
+            
+            <div class="flex flex-wrap gap-4 justify-center" data-aos="fade-up" data-aos-delay="200">
+                <a href="member-register.html" 
+                class="bg-black dark:bg-primary text-white dark:text-black px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition transform hover:-translate-y-1 hover:shadow-xl inline-flex items-center group">
+                    Daftar Sekarang
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="https://wa.me/6281234567890" target="_blank" class="bg-white text-black px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition transform hover:-translate-y-1 hover:shadow-xl inline-flex items-center">
+                    <i class="fab fa-whatsapp mr-2"></i>
+                    Hubungi Kami
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+    <div id="footer"></div>
+
+    <!-- ========================================= -->
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <!-- ========================================= -->
+    <a href="https://wa.me/6281234567890" target="_blank" 
+       class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 z-50 hover:scale-110">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- ========================================= -->
+    <!-- SCRIPTS -->
+    <!-- ========================================= -->
+    <script src="js/components.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

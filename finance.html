@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transparansi Keuangan ORETA</title>
+    <meta name="description" content="Lihat laporan keuangan ORETA secara transparan untuk pemasukan dan pengeluaran.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/oreta.png">
+</head>
+<body class="bg-white dark:bg-[#0F0F0F] text-gray-900 dark:text-white transition-colors duration-300">
+
+    <!-- ========================================= -->
+    <!-- NAVBAR -->
+    <!-- ========================================= -->
+    <div id="navbar"></div>
+
+    <!-- ========================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ========================================= -->
+    <section class="relative bg-gradient-to-r from-primary to-accent py-20">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="container-custom relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4" data-aos="fade-up">Transparansi Keuangan</h1>
+            <p class="text-xl text-white/90 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                Laporan keuangan ORETA secara terbuka dan transparan untuk anggota dan masyarakat
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- FINANCE SECTION -->
+    <!-- ========================================= -->
+    <section class="py-20 bg-white dark:bg-[#0F0F0F] transition-colors duration-300">
+        <div class="container-custom">
+            <!-- Summary Cards -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="card p-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-wallet text-primary text-xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white" id="totalSaldo">Rp 0</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Kas</p>
+                </div>
+                
+                <div class="card p-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-arrow-down text-green-600 dark:text-green-400 text-xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white" id="totalPemasukan">Rp 0</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Pemasukan</p>
+                </div>
+                
+                <div class="card p-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-red-100 dark:bg-red-900/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-arrow-up text-red-600 dark:text-red-400 text-xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white" id="totalPengeluaran">Rp 0</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Pengeluaran</p>
+                </div>
+                
+                <div class="card p-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-blue-600 dark:text-blue-400 text-xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white" id="saldoBulanIni">Rp 0</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Saldo Bulan Ini</p>
+                </div>
+            </div>
+            
+            <!-- Tabel Pemasukan -->
+            <div class="mb-8" data-aos="fade-up">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center">
+                    <i class="fas fa-arrow-down text-green-600 mr-2"></i>
+                    Pemasukan
+                </h3>
+                
+                <div class="card overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 dark:bg-gray-800">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Tanggal</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Kategori</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Deskripsi</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Jumlah</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pemasukanTable" class="divide-y divide-gray-200 dark:divide-gray-700">
+                                <!-- Akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabel Pengeluaran -->
+            <div data-aos="fade-up">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center">
+                    <i class="fas fa-arrow-up text-red-600 mr-2"></i>
+                    Pengeluaran
+                </h3>
+                
+                <div class="card overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 dark:bg-gray-800">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Tanggal</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Kategori</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Deskripsi</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Jumlah</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pengeluaranTable" class="divide-y divide-gray-200 dark:divide-gray-700">
+                                <!-- Akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Disclaimer -->
+            <div class="mt-8 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg text-center text-sm text-gray-600 dark:text-gray-400" data-aos="fade-up">
+                <i class="fas fa-info-circle text-primary mr-2"></i>
+                Data keuangan diperbarui secara berkala. Untuk informasi lebih lanjut, silakan hubungi bendahara ORETA.
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+    <div id="footer"></div>
+
+    <!-- ========================================= -->
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <!-- ========================================= -->
+    <a href="https://wa.me/6281234567890" target="_blank" 
+       class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 z-50 hover:scale-110">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- ========================================= -->
+    <!-- SCRIPTS -->
+    <!-- ========================================= -->
+    <script src="data/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            renderFinance();
+        });
+
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(number);
+        }
+
+        function renderFinance() {
+            const finances = ORETA_DATA.finances || {};
+            
+            // Update summary cards
+            document.getElementById('totalSaldo').textContent = formatRupiah(finances.total_saldo || 0);
+            document.getElementById('totalPemasukan').textContent = formatRupiah(finances.total_pemasukan || 0);
+            document.getElementById('totalPengeluaran').textContent = formatRupiah(finances.total_pengeluaran || 0);
+            
+            // Calculate current month balance
+            const now = new Date();
+            const bulanIni = now.getMonth() + 1;
+            const tahunIni = now.getFullYear();
+            
+            const pemasukanBulanIni = (finances.pemasukan || [])
+                .filter(p => {
+                    const date = new Date(p.tanggal);
+                    return date.getMonth() + 1 === bulanIni && date.getFullYear() === tahunIni;
+                })
+                .reduce((sum, p) => sum + p.jumlah, 0);
+                
+            const pengeluaranBulanIni = (finances.pengeluaran || [])
+                .filter(p => {
+                    const date = new Date(p.tanggal);
+                    return date.getMonth() + 1 === bulanIni && date.getFullYear() === tahunIni;
+                })
+                .reduce((sum, p) => sum + p.jumlah, 0);
+                
+            document.getElementById('saldoBulanIni').textContent = formatRupiah(pemasukanBulanIni - pengeluaranBulanIni);
+            
+            // Render pemasukan table
+            const pemasukanTable = document.getElementById('pemasukanTable');
+            if (finances.pemasukan && finances.pemasukan.length > 0) {
+                pemasukanTable.innerHTML = finances.pemasukan.map(item => `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">${new Date(item.tanggal).toLocaleDateString('id-ID')}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">${item.kategori}</td>
+                        <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">${item.deskripsi}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-medium text-green-600 dark:text-green-400">${formatRupiah(item.jumlah)}</td>
+                    </tr>
+                `).join('');
+                
+                // Add total row
+                const totalPemasukan = finances.pemasukan.reduce((sum, p) => sum + p.jumlah, 0);
+                pemasukanTable.innerHTML += `
+                    <tr class="bg-gray-50 dark:bg-gray-800 font-semibold">
+                        <td colspan="3" class="px-6 py-4 text-right text-gray-900 dark:text-white">Total Pemasukan</td>
+                        <td class="px-6 py-4 text-right text-green-600 dark:text-green-400">${formatRupiah(totalPemasukan)}</td>
+                    </tr>
+                `;
+            } else {
+                pemasukanTable.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
+                            <i class="fas fa-arrow-down text-3xl mb-2"></i>
+                            <p>Belum ada data pemasukan</p>
+                        </td>
+                    </tr>
+                `;
+            }
+            
+            // Render pengeluaran table
+            const pengeluaranTable = document.getElementById('pengeluaranTable');
+            if (finances.pengeluaran && finances.pengeluaran.length > 0) {
+                pengeluaranTable.innerHTML = finances.pengeluaran.map(item => `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">${new Date(item.tanggal).toLocaleDateString('id-ID')}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">${item.kategori}</td>
+                        <td class="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">${item.deskripsi}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-medium text-red-600 dark:text-red-400">${formatRupiah(item.jumlah)}</td>
+                    </tr>
+                `).join('');
+                
+                // Add total row
+                const totalPengeluaran = finances.pengeluaran.reduce((sum, p) => sum + p.jumlah, 0);
+                pengeluaranTable.innerHTML += `
+                    <tr class="bg-gray-50 dark:bg-gray-800 font-semibold">
+                        <td colspan="3" class="px-6 py-4 text-right text-gray-900 dark:text-white">Total Pengeluaran</td>
+                        <td class="px-6 py-4 text-right text-red-600 dark:text-red-400">${formatRupiah(totalPengeluaran)}</td>
+                    </tr>
+                `;
+            } else {
+                pengeluaranTable.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
+                            <i class="fas fa-arrow-up text-3xl mb-2"></i>
+                            <p>Belum ada data pengeluaran</p>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Kegiatan ORETA</title>
+    <meta name="description" content="Lihat dokumentasi foto berbagai kegiatan ORETA.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/oreta.png">
+</head>
+<body class="bg-white dark:bg-[#0F0F0F] text-gray-900 dark:text-white transition-colors duration-300">
+
+    <!-- ========================================= -->
+    <!-- NAVBAR -->
+    <!-- ========================================= -->
+    <div id="navbar"></div>
+
+    <!-- ========================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ========================================= -->
+    <section class="relative bg-gradient-to-r from-primary to-accent py-20">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="container-custom relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4" data-aos="fade-up">Galeri Kegiatan</h1>
+            <p class="text-xl text-white/90 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                Dokumentasi momen-momen berharga dalam setiap kegiatan ORETA
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- GALLERY SECTION -->
+    <!-- ========================================= -->
+    <section class="py-20 bg-white dark:bg-[#0F0F0F] transition-colors duration-300">
+        <div class="container-custom">
+            <!-- Filter -->
+            <div class="mb-12 flex flex-wrap items-center justify-center gap-3" data-aos="fade-up">
+                <button onclick="filterGallery('all')" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium transition bg-primary text-black" data-category="all">Semua</button>
+                <button onclick="filterGallery('Kegiatan')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-primary/80" data-category="Kegiatan">Kegiatan</button>
+                <button onclick="filterGallery('Acara')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-primary/80" data-category="Acara">Acara</button>
+                <button onclick="filterGallery('Dokumentasi')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-primary/80" data-category="Dokumentasi">Dokumentasi</button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- GALLERY MODAL -->
+    <!-- ========================================= -->
+    <div id="galleryModal" class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50" onclick="closeGalleryModal()">
+        <div class="relative max-w-4xl w-full mx-4" onclick="event.stopPropagation()">
+            <button onclick="closeGalleryModal()" class="absolute -top-12 right-0 text-white hover:text-primary transition text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modalImage" src="" alt="" class="w-full rounded-lg">
+            <div class="mt-4 text-white">
+                <h3 id="modalTitle" class="text-xl font-bold"></h3>
+                <p id="modalDesc" class="text-gray-300 mt-2"></p>
+                <p id="modalCategory" class="text-sm text-primary mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+    <div id="footer"></div>
+
+    <!-- ========================================= -->
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <!-- ========================================= -->
+    <a href="https://wa.me/6281234567890" target="_blank" 
+       class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 z-50 hover:scale-110">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- ========================================= -->
+    <!-- SCRIPTS -->
+    <!-- ========================================= -->
+    <script src="data/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            renderGallery('all');
+        });
+
+        function renderGallery(category) {
+            const grid = document.getElementById('gallery-grid');
+            if (!grid) return;
+            
+            let galleries = ORETA_DATA.galleries || [];
+            
+            if (category !== 'all') {
+                galleries = galleries.filter(g => g.kategori === category);
+            }
+            
+            if (galleries.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-4 text-center py-12">
+                        <i class="fas fa-images text-5xl text-gray-300 dark:text-gray-700 mb-4"></i>
+                        <p class="text-gray-500 dark:text-gray-400">Belum ada foto dalam galeri ini.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = galleries.map(gallery => `
+                <div class="gallery-item group relative overflow-hidden rounded-xl cursor-pointer" 
+                     data-category="${gallery.kategori}"
+                     onclick="openGalleryModal('${gallery.gambar}', '${gallery.judul}', '${gallery.deskripsi}', '${gallery.kategori}')">
+                    <img src="${gallery.gambar}" 
+                         alt="${gallery.judul}" 
+                         class="w-full h-64 object-cover group-hover:scale-110 transition duration-500"
+                         onerror="this.src='https://via.placeholder.com/400x400/FFD600/000000?text=ORETA'">
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                        <div>
+                            <h3 class="text-white font-semibold">${gallery.judul}</h3>
+                            <p class="text-white/80 text-sm">${gallery.kategori}</p>
+                        </div>
+                    </div>
+                    
+                    <span class="absolute top-3 left-3 bg-primary text-black text-xs px-2 py-1 rounded-full">
+                        ${gallery.kategori}
+                    </span>
+                    
+                    <div class="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <i class="fas fa-search-plus text-white"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterGallery(category) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-black');
+                btn.classList.add('bg-gray-100', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-300');
+            });
+            
+            const activeBtn = document.querySelector(`.filter-btn[data-category="${category}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-gray-100', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-300');
+                activeBtn.classList.add('bg-primary', 'text-black');
+            }
+            
+            renderGallery(category);
+        }
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+</body>
+</html>

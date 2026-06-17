@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Anggota ORETA</title>
+    <meta name="description" content="Daftar menjadi anggota ORETA dan bergabung dalam kegiatan positif untuk pemuda Tanah Nyaring.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/oreta.png">
+</head>
+<body class="bg-white dark:bg-[#0F0F0F] text-gray-900 dark:text-white transition-colors duration-300">
+
+    <!-- ========================================= -->
+    <!-- NAVBAR -->
+    <!-- ========================================= -->
+    <div id="navbar"></div>
+
+    <!-- ========================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ========================================= -->
+    <section class="relative bg-gradient-to-r from-primary to-accent py-20">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="container-custom relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4" data-aos="fade-up">Pendaftaran Anggota</h1>
+            <p class="text-xl text-white/90 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                Bergabunglah bersama ORETA dan berkontribusi untuk kemajuan pemuda Tanah Nyaring
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- REGISTRATION FORM -->
+    <!-- ========================================= -->
+    <section class="py-20 bg-white dark:bg-[#0F0F0F] transition-colors duration-300">
+        <div class="container-custom">
+            <div class="max-w-3xl mx-auto">
+                <!-- Success Message -->
+                <div id="successMessage" class="hidden mb-6 bg-green-100 dark:bg-green-900/20 border border-green-400 dark:border-green-800 text-green-700 dark:text-green-300 px-4 py-3 rounded" data-aos="fade-up">
+                    <strong class="font-bold">Berhasil!</strong>
+                    <span class="block sm:inline">Pendaftaran berhasil! Data Anda akan diverifikasi oleh admin ORETA.</span>
+                </div>
+                
+                <!-- Info Card -->
+                <div class="card p-6 mb-8" data-aos="fade-up">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-info-circle text-primary text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Informasi Pendaftaran</h3>
+                            <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                <li><i class="fas fa-check text-primary mr-2"></i>Pendaftaran gratis dan terbuka untuk pemuda-pemudi Tanah Nyaring</li>
+                                <li><i class="fas fa-check text-primary mr-2"></i>Data akan diverifikasi oleh admin dalam 1x24 jam</li>
+                                <li><i class="fas fa-check text-primary mr-2"></i>Pastikan data yang diisi benar dan valid</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Form -->
+                <form id="registerForm" data-validate class="space-y-6" data-aos="fade-up" data-aos-delay="100">
+                    <!-- Nama -->
+                    <div>
+                        <label class="form-label">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input type="text" name="nama" required class="form-input" placeholder="Masukkan nama lengkap Anda">
+                    </div>
+                    
+                    <!-- Email -->
+                    <div>
+                        <label class="form-label">Email <span class="text-red-500">*</span></label>
+                        <input type="email" name="email" required class="form-input" placeholder="contoh@email.com">
+                    </div>
+                    
+                    <!-- No HP -->
+                    <div>
+                        <label class="form-label">Nomor WhatsApp/HP <span class="text-red-500">*</span></label>
+                        <input type="text" name="no_hp" required class="form-input" placeholder="081234567890">
+                    </div>
+                    
+                    <!-- Alamat -->
+                    <div>
+                        <label class="form-label">Alamat Lengkap <span class="text-red-500">*</span></label>
+                        <textarea name="alamat" rows="3" required class="form-input" placeholder="Masukkan alamat lengkap"></textarea>
+                    </div>
+                    
+                    <!-- Tanggal Lahir -->
+                    <div>
+                        <label class="form-label">Tanggal Lahir <span class="text-red-500">*</span></label>
+                        <input type="date" name="tanggal_lahir" required class="form-input">
+                        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Minimal usia 13 tahun</p>
+                    </div>
+                    
+                    <!-- Minat Bakat -->
+                    <div>
+                        <label class="form-label">Minat / Bakat</label>
+                        <input type="text" name="minat_bakat" class="form-input" placeholder="Contoh: Olahraga, Seni, Jurnalistik, dll">
+                    </div>
+                    
+                    <!-- Submit -->
+                    <div class="pt-4">
+                        <button type="submit" class="w-full btn-primary py-4 text-lg inline-flex items-center justify-center group">
+                            Daftar Sekarang
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                    
+                    <p class="text-center text-sm text-gray-500 dark:text-gray-400">
+                        Dengan mendaftar, Anda menyetujui syarat dan ketentuan yang berlaku.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- CEK STATUS -->
+    <!-- ========================================= -->
+    <section class="py-12 bg-gray-50 dark:bg-[#1C1C1C] transition-colors duration-300">
+        <div class="container-custom">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4" data-aos="fade-up">
+                    Sudah Mendaftar?
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6" data-aos="fade-up" data-aos-delay="100">
+                    Cek status pendaftaran Anda dengan memasukkan email yang digunakan saat mendaftar.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    <input type="email" 
+                           id="cek_email" 
+                           placeholder="Masukkan email Anda"
+                           class="flex-1 form-input">
+                    <button onclick="checkMemberStatus()" 
+                            class="bg-primary text-black px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition">
+                        Cek Status
+                    </button>
+                </div>
+                
+                <div id="hasilCek" class="mt-6 hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+    <div id="footer"></div>
+
+    <!-- ========================================= -->
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <!-- ========================================= -->
+    <a href="https://wa.me/6281234567890" target="_blank" 
+       class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 z-50 hover:scale-110">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- ========================================= -->
+    <!-- SCRIPTS -->
+    <!-- ========================================= -->
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulasi submit
+            const formData = new FormData(this);
+            console.log('Form submitted:', Object.fromEntries(formData));
+            
+            // Show success message
+            document.getElementById('successMessage').classList.remove('hidden');
+            this.reset();
+            
+            // Scroll to success message
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function checkMemberStatus() {
+            const email = document.getElementById('cek_email').value;
+            const resultDiv = document.getElementById('hasilCek');
+            
+            if (!email) {
+                alert('Masukkan email terlebih dahulu');
+                return;
+            }
+            
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerHTML = `
+                <div class="bg-yellow-100 dark:bg-yellow-900/20 border border-yellow-400 dark:border-yellow-800 text-yellow-700 dark:text-yellow-300 px-4 py-3 rounded">
+                    <p><i class="fas fa-info-circle mr-2"></i> 
+                    Silakan hubungi admin ORETA untuk cek status pendaftaran Anda.</p>
+                    <p class="mt-2 text-sm">
+                        <i class="fab fa-whatsapp mr-1 text-green-500"></i>
+                        <a href="https://wa.me/6281234567890" class="text-primary hover:underline">Hubungi via WhatsApp</a>
+                    </p>
+                </div>
+            `;
+        }
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+</body>
+</html>

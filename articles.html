@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berita & Artikel ORETA</title>
+    <meta name="description" content="Baca berita terbaru, artikel, dan informasi seputar kegiatan ORETA.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/oreta.png">
+</head>
+<body class="bg-white dark:bg-[#0F0F0F] text-gray-900 dark:text-white transition-colors duration-300">
+
+    <!-- ========================================= -->
+    <!-- NAVBAR -->
+    <!-- ========================================= -->
+    <div id="navbar"></div>
+
+    <!-- ========================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ========================================= -->
+    <section class="relative bg-gradient-to-r from-primary to-accent py-20">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="container-custom relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4" data-aos="fade-up">Berita & Artikel</h1>
+            <p class="text-xl text-white/90 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                Informasi terbaru seputar kegiatan dan perkembangan ORETA
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- ARTICLES LIST -->
+    <!-- ========================================= -->
+    <section class="py-20 bg-white dark:bg-[#0F0F0F] transition-colors duration-300">
+        <div class="container-custom">
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Main Content -->
+                <div class="lg:col-span-2">
+                    <!-- Search -->
+                    <div class="mb-8" data-aos="fade-up">
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <input type="text" 
+                                   id="searchInput"
+                                   placeholder="Cari artikel..." 
+                                   class="flex-1 px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <button onclick="searchArticles()" 
+                                    class="bg-primary text-black px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition inline-flex items-center justify-center">
+                                <i class="fas fa-search mr-2"></i>
+                                Cari
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Articles Grid -->
+                    <div id="articles-grid" class="space-y-6">
+                        <!-- Akan diisi oleh JavaScript -->
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div id="pagination" class="mt-8 flex justify-center">
+                        <!-- Akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <div class="sticky top-24 space-y-6">
+                        <!-- Kategori -->
+                        <div class="card p-6" data-aos="fade-left">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Kategori</h3>
+                            <ul id="category-list" class="space-y-2">
+                                <!-- Akan diisi oleh JavaScript -->
+                            </ul>
+                        </div>
+                        
+                        <!-- CTA -->
+                        <div class="bg-primary p-6 rounded-xl text-center" data-aos="fade-left" data-aos-delay="200">
+                            <i class="fas fa-newspaper text-3xl text-black mb-3"></i>
+                            <h4 class="text-lg font-bold text-black mb-2">Ingin Berkontribusi?</h4>
+                            <p class="text-black/80 text-sm mb-4">
+                                Kirimkan artikel atau berita tentang kegiatan pemuda di Tanah Nyaring.
+                            </p>
+                            <a href="member-register.html" class="inline-block bg-black text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-900 transition">
+                                Hubungi Kami
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+    <div id="footer"></div>
+
+    <!-- ========================================= -->
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <!-- ========================================= -->
+    <a href="https://wa.me/6281234567890" target="_blank" 
+       class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 z-50 hover:scale-110">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- ========================================= -->
+    <!-- SCRIPTS -->
+    <!-- ========================================= -->
+    <script src="data/data.js"></script>
+    <script>
+        let currentPage = 1;
+        const perPage = 4;
+        let filteredArticles = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            filteredArticles = ORETA_DATA.articles || [];
+            renderArticles();
+            renderCategories();
+            
+            // Search on enter key
+            document.getElementById('searchInput').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    searchArticles();
+                }
+            });
+        });
+
+        function renderArticles() {
+            const grid = document.getElementById('articles-grid');
+            if (!grid) return;
+            
+            const start = (currentPage - 1) * perPage;
+            const end = start + perPage;
+            const pageItems = filteredArticles.slice(start, end);
+            
+            if (pageItems.length === 0) {
+                grid.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-newspaper text-5xl text-gray-300 dark:text-gray-700 mb-4"></i>
+                        <p class="text-gray-500 dark:text-gray-400">Tidak ada artikel yang ditemukan.</p>
+                    </div>
+                `;
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+            
+            grid.innerHTML = pageItems.map(article => `
+                <article class="card overflow-hidden group">
+                    <div class="flex flex-col md:flex-row">
+                        <div class="md:w-1/3 h-48 md:h-auto overflow-hidden bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                            <i class="fas fa-newspaper text-4xl text-white"></i>
+                        </div>
+                        <div class="flex-1 p-6">
+                            <div class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-3">
+                                <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-medium">${article.kategori}</span>
+                                <span class="mx-3">•</span>
+                                <span><i class="far fa-calendar-alt mr-1"></i> ${new Date(article.tanggal).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                                <span class="mx-3">•</span>
+                                <span><i class="far fa-eye mr-1"></i> ${article.views}x dibaca</span>
+                            </div>
+                            
+                            <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-primary transition">
+                                <a href="article-detail.html?slug=${article.slug}">${article.judul}</a>
+                            </h2>
+                            
+                            <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">${article.konten.replace(/<[^>]*>/g, '').substring(0, 150)}...</p>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user text-primary text-sm"></i>
+                                    </div>
+                                    <span class="text-sm text-gray-600 dark:text-gray-400">${article.penulis}</span>
+                                </div>
+                                <a href="article-detail.html?slug=${article.slug}" class="text-primary hover:text-primary/80 font-semibold text-sm inline-flex items-center group/link">
+                                    Baca Selengkapnya
+                                    <i class="fas fa-arrow-right ml-2 group-hover/link:translate-x-1 transition-transform"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const container = document.getElementById('pagination');
+            if (!container) return;
+            
+            const totalPages = Math.ceil(filteredArticles.length / perPage);
+            
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let html = '<ul class="pagination">';
+            
+            // Prev
+            html += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                <a href="#" class="page-link" onclick="${currentPage > 1 ? `goToPage(${currentPage - 1})` : 'return false;'}">Prev</a>
+            </li>`;
+            
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<li class="page-item ${i === currentPage ? 'active' : ''}">
+                    <a href="#" class="page-link" onclick="goToPage(${i})">${i}</a>
+                </li>`;
+            }
+            
+            // Next
+            html += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                <a href="#" class="page-link" onclick="${currentPage < totalPages ? `goToPage(${currentPage + 1})` : 'return false;'}">Next</a>
+            </li>`;
+            
+            html += '</ul>';
+            container.innerHTML = html;
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderArticles();
+            window.scrollTo({ top: document.querySelector('.py-20').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('category-list');
+            if (!container) return;
+            
+            const articles = ORETA_DATA.articles || [];
+            const categories = [...new Set(articles.map(a => a.kategori))];
+            
+            const total = articles.length;
+            
+            container.innerHTML = `
+                <li>
+                    <a href="#" onclick="filterByCategory('all')" class="flex items-center justify-between text-gray-600 dark:text-gray-400 hover:text-primary transition category-link active" data-category="all">
+                        <span>Semua</span>
+                        <span class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-full text-xs">${total}</span>
+                    </a>
+                </li>
+                ${categories.map(cat => `
+                    <li>
+                        <a href="#" onclick="filterByCategory('${cat}')" class="flex items-center justify-between text-gray-600 dark:text-gray-400 hover:text-primary transition category-link" data-category="${cat}">
+                            <span>${cat}</span>
+                            <span class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-full text-xs">${articles.filter(a => a.kategori === cat).length}</span>
+                        </a>
+                    </li>
+                `).join('')}
+            `;
+        }
+
+        function filterByCategory(category) {
+            document.querySelectorAll('.category-link').forEach(el => {
+                el.classList.remove('active', 'text-primary', 'font-medium');
+            });
+            
+            const activeLink = document.querySelector(`.category-link[data-category="${category}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active', 'text-primary', 'font-medium');
+            }
+            
+            if (category === 'all') {
+                filteredArticles = ORETA_DATA.articles || [];
+            } else {
+                filteredArticles = (ORETA_DATA.articles || []).filter(a => a.kategori === category);
+            }
+            
+            currentPage = 1;
+            renderArticles();
+        }
+
+        function searchArticles() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            if (!query) {
+                filteredArticles = ORETA_DATA.articles || [];
+            } else {
+                filteredArticles = (ORETA_DATA.articles || []).filter(a => 
+                    a.judul.toLowerCase().includes(query) || 
+                    a.konten.toLowerCase().includes(query)
+                );
+            }
+            
+            currentPage = 1;
+            renderArticles();
+        }
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+</body>
+</html>

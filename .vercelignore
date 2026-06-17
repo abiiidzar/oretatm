@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+vendor/
+composer.json
+composer.lock
+package.json
+package-lock.json
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+storage/logs/
+
+# Tests
+tests/
+*.test.js
+*.spec.js
+
+# Build files
+dist/
+build/
+public/build/
+
+# Documentation
+*.md
+docs/
+README.md
+
+# Misc
+.cache/
+.temp/
+tmp/
+backup/

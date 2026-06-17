@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Kerja ORETA</title>
+    <meta name="description" content="Lihat berbagai program kerja ORETA untuk pengembangan pemuda dan kemasyarakatan.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/oreta.png">
+</head>
+<body class="bg-white dark:bg-[#0F0F0F] text-gray-900 dark:text-white transition-colors duration-300">
+
+    <!-- ========================================= -->
+    <!-- NAVBAR -->
+    <!-- ========================================= -->
+    <div id="navbar"></div>
+
+    <!-- ========================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ========================================= -->
+    <section class="relative bg-gradient-to-r from-primary to-accent py-20">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="container-custom relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4" data-aos="fade-up">Program Kerja</h1>
+            <p class="text-xl text-white/90 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                Berbagai program unggulan untuk pengembangan pemuda dan kemasyarakatan
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- PROGRAM LIST -->
+    <!-- ========================================= -->
+    <section class="py-20 bg-white dark:bg-[#0F0F0F] transition-colors duration-300">
+        <div class="container-custom">
+            <!-- Filter -->
+            <div class="mb-12 flex flex-wrap items-center justify-center gap-3" data-aos="fade-up">
+                <button onclick="filterProgram('all')" class="filter-prog-btn active px-4 py-2 rounded-full text-sm font-medium transition bg-primary text-black">Semua</button>
+                <button onclick="filterProgram('berlangsung')" class="filter-prog-btn px-4 py-2 rounded-full text-sm font-medium transition bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-primary/80">Berlangsung</button>
+                <button onclick="filterProgram('akan_datang')" class="filter-prog-btn px-4 py-2 rounded-full text-sm font-medium transition bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-primary/80">Akan Datang</button>
+                <button onclick="filterProgram('selesai')" class="filter-prog-btn px-4 py-2 rounded-full text-sm font-medium transition bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-primary/80">Selesai</button>
+            </div>
+            
+            <!-- Program Grid -->
+            <div id="program-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+    <div id="footer"></div>
+
+    <!-- ========================================= -->
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <!-- ========================================= -->
+    <a href="https://wa.me/6281234567890" target="_blank" 
+       class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 z-50 hover:scale-110">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- ========================================= -->
+    <!-- SCRIPTS -->
+    <!-- ========================================= -->
+    <script src="data/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPrograms('all');
+        });
+        
+        function renderPrograms(filter) {
+            const grid = document.getElementById('program-grid');
+            if (!grid) return;
+            
+            let programs = ORETA_DATA.programs || [];
+            
+            if (filter !== 'all') {
+                programs = programs.filter(p => p.status === filter);
+            }
+            
+            if (programs.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-3 text-center py-12">
+                        <i class="fas fa-folder-open text-5xl text-gray-300 dark:text-gray-700 mb-4"></i>
+                        <p class="text-gray-500 dark:text-gray-400">Belum ada program dengan status ini.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const statusColors = {
+                'berlangsung': 'bg-green-500',
+                'akan_datang': 'bg-blue-500',
+                'selesai': 'bg-gray-500'
+            };
+            
+            grid.innerHTML = programs.map(program => `
+                <div class="card group overflow-hidden program-item" data-status="${program.status}">
+                    <div class="relative h-48 overflow-hidden">
+                        <div class="w-full h-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                            <i class="fas ${program.icon || 'fa-calendar-alt'} text-5xl text-white"></i>
+                        </div>
+                        <span class="absolute top-3 right-3 ${statusColors[program.status] || 'bg-gray-500'} text-white text-xs px-2 py-1 rounded-full">
+                            ${program.status.charAt(0).toUpperCase() + program.status.slice(1)}
+                        </span>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">${program.nama}</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm line-clamp-3">${program.deskripsi}</p>
+                        
+                        ${program.tanggal_mulai ? `
+                        <div class="mt-4 flex items-center text-sm text-gray-500 dark:text-gray-400">
+                            <i class="far fa-calendar-alt mr-2 text-primary"></i>
+                            ${new Date(program.tanggal_mulai).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+                            ${program.tanggal_selesai ? ` - ${new Date(program.tanggal_selesai).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}
+                        </div>
+                        ` : ''}
+                        
+                        <div class="mt-4 flex items-center justify-between">
+                            <a href="program-detail.html?slug=${program.slug}" class="text-primary hover:text-primary/80 font-semibold text-sm transition inline-flex items-center group/link">
+                                Selengkapnya <i class="fas fa-arrow-right ml-2 group-hover/link:translate-x-1 transition-transform"></i>
+                            </a>
+                            ${program.status === 'berlangsung' ? '<span class="text-xs text-green-600 dark:text-green-400"><i class="fas fa-play-circle mr-1"></i> Aktif</span>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function filterProgram(status) {
+            // Update active button
+            document.querySelectorAll('.filter-prog-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-black');
+                btn.classList.add('bg-gray-100', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-300');
+            });
+            
+            const activeBtn = document.querySelector(`.filter-prog-btn[onclick="filterProgram('${status}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-gray-100', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-300');
+                activeBtn.classList.add('bg-primary', 'text-black');
+            }
+            
+            renderPrograms(status);
+        }
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/components.js"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - ORETA</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-gray-100 dark:bg-[#0F0F0F] text-gray-900 dark:text-white transition-colors duration-300">
+
+    <!-- ========================================= -->
+    <!-- SIDEBAR -->
+    <!-- ========================================= -->
+    <div id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-[#1C1C1C] border-r border-gray-200 dark:border-gray-800 z-50 transition-all duration-300 -translate-x-64 md:translate-x-0">
+        <div class="h-16 flex items-center justify-center border-b border-gray-200 dark:border-gray-800">
+            <a href="dashboard.html" class="text-2xl font-bold text-black dark:text-white">ORETA<span class="text-primary">.</span></a>
+        </div>
+        
+        <div class="py-6 px-4">
+            <ul class="space-y-2">
+                <li>
+                    <a href="dashboard.html" class="flex items-center space-x-3 px-4 py-3 rounded-lg bg-primary text-black">
+                        <i class="fas fa-tachometer-alt w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-sitemap w-5"></i>
+                        <span>Struktur Organisasi</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-calendar-alt w-5"></i>
+                        <span>Program Kerja</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-newspaper w-5"></i>
+                        <span>Artikel & Berita</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-images w-5"></i>
+                        <span>Galeri</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-calendar-check w-5"></i>
+                        <span>Event</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-users w-5"></i>
+                        <span>Anggota</span>
+                        <span class="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded-full">3</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-coins w-5"></i>
+                        <span>Keuangan</span>
+                    </a>
+                </li>
+                <li class="pt-4 mt-4 border-t border-gray-200 dark:border-gray-800">
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- User -->
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 dark:border-gray-800">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-semibold text-gray-900 dark:text-white">Super Admin</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">admin@oreta.com</p>
+                </div>
+                <a href="../index.html" class="text-gray-500 dark:text-gray-400 hover:text-primary transition">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MAIN CONTENT -->
+    <!-- ========================================= -->
+    <div class="ml-0 md:ml-64 min-h-screen">
+        <!-- Header -->
+        <header class="bg-white dark:bg-[#1C1C1C] border-b border-gray-200 dark:border-gray-800 py-4 px-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-primary hover:text-black transition">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Dashboard</h2>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-primary hover:text-black transition">
+                        <i id="darkModeIcon" class="fas fa-moon"></i>
+                    </button>
+                    <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="p-6">
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white dark:bg-[#1C1C1C] rounded-xl shadow-sm p-6 border border-gray-100 dark:border-gray-800" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-users text-blue-600 dark:text-blue-400 text-xl"></i>
+                        </div>
+                        <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">3</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white">75</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Anggota</p>
+                </div>
+                
+                <div class="bg-white dark:bg-[#1C1C1C] rounded-xl shadow-sm p-6 border border-gray-100 dark:border-gray-800" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-newspaper text-green-600 dark:text-green-400 text-xl"></i>
+                        </div>
+                        <span class="bg-green-500 text-white text-xs px-2 py-1 rounded-full">3</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white">3</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Artikel</p>
+                </div>
+                
+                <div class="bg-white dark:bg-[#1C1C1C] rounded-xl shadow-sm p-6 border border-gray-100 dark:border-gray-800" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-yellow-100 dark:bg-yellow-900/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-calendar-alt text-yellow-600 dark:text-yellow-400 text-xl"></i>
+                        </div>
+                        <span class="bg-green-500 text-white text-xs px-2 py-1 rounded-full">4</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white">5</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Program</p>
+                </div>
+                
+                <div class="bg-white dark:bg-[#1C1C1C] rounded-xl shadow-sm p-6 border border-gray-100 dark:border-gray-800" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-calendar-check text-purple-600 dark:text-purple-400 text-xl"></i>
+                        </div>
+                        <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">2</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white">2</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Event</p>
+                </div>
+            </div>
+
+            <!-- Welcome Message -->
+            <div class="bg-gradient-to-r from-primary to-accent rounded-xl shadow-lg p-8 text-black mb-8" data-aos="fade-up">
+                <h2 class="text-2xl font-bold mb-2">Selamat Datang, Super Admin!</h2>
+                <p class="text-black/80">Kelola website ORETA dengan mudah melalui dashboard ini.</p>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Recent Members -->
+                <div class="bg-white dark:bg-[#1C1C1C] rounded-xl shadow-sm p-6 border border-gray-100 dark:border-gray-800" data-aos="fade-up">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Anggota Terbaru</h3>
+                        <a href="#" class="text-sm text-primary hover:underline">Lihat Semua</a>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900 dark:text-white">Ahmad Fauzi</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">2 jam yang lalu</p>
+                                </div>
+                            </div>
+                            <span class="text-xs px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full">Pending</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900 dark:text-white">Siti Rahma</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">5 jam yang lalu</p>
+                                </div>
+                            </div>
+                            <span class="text-xs px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full">Pending</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900 dark:text-white">Rizki Ramadhan</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">1 hari yang lalu</p>
+                                </div>
+                            </div>
+                            <span class="text-xs px-2 py-1 bg-green-100 text-green-800 rounded-full">Disetujui</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Articles -->
+                <div class="bg-white dark:bg-[#1C1C1C] rounded-xl shadow-sm p-6 border border-gray-100 dark:border-gray-800" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Artikel Terbaru</h3>
+                        <a href="#" class="text-sm text-primary hover:underline">Lihat Semua</a>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-newspaper text-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900 dark:text-white line-clamp-1">Kajian Rutin Perdana 2024</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Oleh Admin</p>
+                                </div>
+                            </div>
+                            <span class="text-xs px-2 py-1 bg-green-100 text-green-800 rounded-full">Published</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-newspaper text-primary"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-900 dark:text-white line-clamp-1">Pendaftaran Anggota Baru</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Oleh Admin</p>
+                                </div>
+                            </div>
+                            <span class="text-xs px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full">Draft</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+                <p>&copy; 2024 ORETA. All rights reserved.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- SCRIPTS -->
+    <!-- ========================================= -->
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-64');
+        }
+    </script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
